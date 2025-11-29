@@ -1,0 +1,45 @@
+# Mail Relay Log Tracker Configuration
+# Copy this file to mail_relay_tracker.conf and customize for your environment
+
+[database]
+host = localhost
+port = 3306
+database = mail_tracking
+user = mailtracker
+password = your_secure_password_here
+
+[logging]
+# Path to the mail log file to monitor
+log_file = /var/log/mail.log
+
+# Maximum time (seconds) to wait for additional log entries for a queue ID
+# before considering the message "complete" and writing to database
+queue_timeout = 30
+
+# How often (seconds) to check for stale queue IDs
+cleanup_interval = 10
+
+[state]
+# Path to state file (tracks last read position in log file)
+state_file = /var/lib/mail_relay_tracker/state.json
+
+[system]
+# Server hostname (will be stored in database to identify which MX server)
+# Leave blank to use system hostname
+server_hostname = 
+
+# How often (seconds) to check if log file has been rotated
+rotation_check_interval = 5
+
+[filters]
+# Domain filtering: Only track messages where recipient is in these domains
+# Checks both orig_to (original recipient) and upstream_to (forwarded recipient)
+# This filters out bounce messages to third-party domains
+# 
+# Examples:
+#   orig_to=user234@mydomain.net, upstream_to=some.user234.q@gmail.com -> TRACKED
+#   orig_to=user, upstream_to=user@gmail.com -> TRACKED (local user forwarded to gmail)
+#   orig_to=spammer@example.com, upstream_to=spammer@example.com -> NOT TRACKED
+#
+# Leave blank to track all messages (not recommended - will include bounces to spammers)
+track_domains = gmail.com,mydomain.net

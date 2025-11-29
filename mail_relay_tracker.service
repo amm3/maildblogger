@@ -1,0 +1,25 @@
+[Unit]
+Description=Mail Relay Log Tracker
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/mail_relay_tracker
+ExecStart=/usr/bin/python3 /opt/mail_relay_tracker/mail_relay_tracker.py -c /opt/mail_relay_tracker/mail_relay_tracker.conf -v
+Restart=always
+RestartSec=10
+
+# Security hardening
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mail_relay_tracker
+
+[Install]
+WantedBy=multi-user.target

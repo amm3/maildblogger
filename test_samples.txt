@@ -1,0 +1,27 @@
+# Test Log Samples for Mail Relay Tracker
+# These are sample log entries for testing the parsing logic
+
+## Sample 1: Successfully Relayed Message
+Nov 13 13:44:37 mx1 postfix/smtpd[2940661]: AB4BB3F2FE: client=anp163.mta.exacttarget.com[136.147.226.163]
+Nov 13 13:44:37 mx1 postfix/cleanup[2940667]: AB4BB3F2FE: message-id=<6a3155fb-2e09-414c-84e9-8ba6ba3851a8@iad4s13mta1277.xt.local>
+Nov 13 13:44:37 mx1 opendkim[777]: AB4BB3F2FE: message has signatures from southpearlmed.com, s13.y.mc.salesforce.com
+Nov 13 13:44:37 mx1 opendkim[777]: AB4BB3F2FE: s=13dkim1 d=southpearlmed.com a=rsa-sha256 SSL 
+Nov 13 13:44:37 mx1 opendmarc[2937458]: AB4BB3F2FE: southpearlmed.com pass
+Nov 13 13:44:37 mx1 postfix/qmgr[2936930]: AB4BB3F2FE: from=<SRS0=+FX2=5V=bounce.s13.exacttarget.com=bounce-1596_HTML-129805230-599764-546008417-13@domain.net>, size=7820, nrcpt=1 (queue active)
+Nov 13 13:44:38 mx1 postfix/smtp[2940670]: AB4BB3F2FE: to=<somebody.user.a@gmail.com>, orig_to=<user@domain.net>, relay=gmail-smtp-in.l.google.com[142.251.111.26]:25, delay=1.2, delays=0.43/0.02/0.13/0.62, dsn=2.0.0, status=sent (250 2.0.0 OK  1763041478 6a1803df08f44-8828662b8d9si5231696d6.1057 - gsmtp)
+Nov 13 13:44:38 mx1 postfix/qmgr[2936930]: AB4BB3F2FE: removed
+
+## Sample 2: Message Rejected by Google
+Nov 13 10:51:12 mx1 postfix/smtpd[2938304]: 7152B3F6FF: client=eat88.skincareathome.org[162.19.188.83]
+Nov 13 10:51:12 mx1 postfix/cleanup[2938312]: 7152B3F6FF: message-id=<mid-0f4a939ba90c4a50f47218eadb0af1e5-1827@market.epicbrandmarketing.com>
+Nov 13 10:51:13 mx1 opendkim[777]: 7152B3F6FF: s=default d=market.epicbrandmarketing.com a=rsa-sha256 SSL 
+Nov 13 10:51:13 mx1 opendmarc[2937458]: 7152B3F6FF: market.epicbrandmarketing.com pass
+Nov 13 10:51:13 mx1 postfix/qmgr[2936930]: 7152B3F6FF: from=<SRS0=kH+5=5V=market.epicbrandmarketing.com=return-a29314-503605-503606-62a5c24f=3724364582=8@domain.net>, size=8533, nrcpt=1 (queue active)
+Nov 13 10:51:13 mx1 postfix/smtp[2938315]: 7152B3F6FF: to=<somebody.user.a@gmail.com>, orig_to=<user@domain.net>, relay=gmail-smtp-in.l.google.com[172.253.62.27]:25, delay=1.8, delays=1.2/0.02/0.13/0.47, dsn=5.7.1, status=bounced (host gmail-smtp-in.l.google.com[172.253.62.27] said: 550-5.7.1 [198.211.115.91      12] Gmail has detected that this message is 550-5.7.1 likely unsolicited mail. To reduce the amount of spam sent to Gmail, 550-5.7.1 this message has been blocked. For more information, go to 550 5.7.1  https://support.google.com/mail/?p=UnsolicitedMessageError d75a77b69052e-4ede889849fsi5468471cf.706 - gsmtp (in reply to end of DATA command))
+Nov 13 10:51:13 mx1 postfix/bounce[2938316]: 7152B3F6FF: sender non-delivery notification: B177C3F79B
+Nov 13 10:51:13 mx1 postfix/qmgr[2936930]: 7152B3F6FF: removed
+
+## Sample 3: Message Held by Milter (DMARC Fail)
+Nov 13 09:39:31 mx1 postfix/cleanup[2937002]: B81F53F30D: message-id=<176302677163.2781878.2629587594378580784@domain.net>
+Nov 13 09:39:31 mx1 opendmarc[2937164]: B81F53F30D: domain.net fail
+Nov 13 09:39:31 mx1 postfix/cleanup[2937002]: B81F53F30D: milter-hold: END-OF-MESSAGE from pool-74-96-216-33.washdc.fios.verizon.net[74.96.216.33]: milter triggers HOLD action; from=<system-info@domain.net> to=<somebody.a@gmail.com> proto=ESMTP helo=<apu.lan>

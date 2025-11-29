@@ -1,0 +1,8 @@
+*.conf
+!*.conf.template
+!*.conf.example
+*_state.json
+*.pyc
+__pycache__/
+.env
+*.log
